@@ -3,319 +3,1228 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> - Engineering ePortfolio</title>
-    <!-- This loads Tailwind CSS, which we use for all the styling -->
+    <title>Mohamed Amine Sehail — Engineering ePortfolio &amp; PPP | Toulouse INP-ENSEEIHT</title>
+    <meta name="description" content="Engineering ePortfolio and Personal Professional Project (PPP) of Mohamed Amine Sehail, M1 Digital Sciences (HPC & Big Data) student at Toulouse INP-ENSEEIHT — Applied Mathematics, Machine Learning & Quantitative Modeling.">
+
+    <!-- OpenGraph / LinkedIn Preview Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mohamed Amine Sehail — Engineering ePortfolio | Toulouse INP-ENSEEIHT">
+    <meta property="og:description" content="M1 HPC & Big Data Engineering Student · Applied Mathematics, Machine Learning Research, Data Engineering & Quantitative Finance Bridge.">
+    <meta property="og:url" content="https://med-sehail.github.io/">
+    <meta name="theme-color" content="#0F172A">
+
+    <!-- Bespoke Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='0' y='56' width='64' height='8' rx='4' fill='%230F766E'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23FFFFFF'%3EMS%3C/text%3E%3C/svg%3E">
+
+    <!-- Editorial Typography: Inter + Newsreader (expressive serif accents) + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
                     },
-                },
-            },
+                    colors: {
+                        ink: '#0F172A',
+                        tealbrand: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                        }
+                    }
+                }
+            }
         }
     </script>
+    <style>
+        .hero-grid {
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.08) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+        .nav-link.active {
+            color: #0F766E;
+            background-color: #F0FDFA;
+        }
+        .tab-btn[aria-selected="true"] {
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-color: #0F172A;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce), print {
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .chevron-icon {
+            transform: rotate(180deg);
+        }
+    </style>
 </head>
-<body class="bg-gray-100 text-gray-800 font-sans">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-tealbrand-100 selection:text-ink">
 
-    <!-- Header & Navigation Bar -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 sm:grid-cols-3 items-center h-20">
-                
-                <!-- Left Side: Your Name -->
-               <div class="col-span-1">
-                    <div class="flex flex-col">
-                        <a href="#welcome" class="text-xl md:text-2xl font-bold text-indigo-600"> SEHAIL</a>
-                        <span class="text-xl md:text-2xl font-bold text-Blue-600">Mohamed Amine</span>
+    <!-- Subtle Hairline Reading Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] bg-tealbrand-600 z-[60] transition-[width] duration-75" style="width: 0%;"></div>
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="bg-white/92 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+            <div class="flex items-center justify-between h-16 md:h-[72px]">
+
+                <!-- Brand Identity -->
+                <a href="#welcome" class="group flex items-center gap-3 focus:outline-none">
+                    <span class="w-9 h-9 rounded-lg bg-ink text-white font-mono text-sm font-semibold flex items-center justify-center tracking-tight group-hover:bg-tealbrand-700 transition-colors">
+                        MS
+                    </span>
+                    <div class="leading-tight">
+                        <span class="block text-sm md:text-base font-bold text-ink tracking-tight">Mohamed Amine Sehail</span>
+                        <span class="block text-[11px] font-mono text-tealbrand-700">ENSEEIHT · M1 HPC &amp; Big Data</span>
                     </div>
+                </a>
+
+                <!-- Desktop Links (6 Mandatory N7 Tabs) -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#welcome" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">Welcome</a>
+                    <a href="#engineering" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">Engineering</a>
+                    <a href="#mobility" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">Mobility</a>
+                    <a href="#sustainability" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">Sustainability</a>
+                    <a href="#activities" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">Activities</a>
+                    <a href="#career" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">PPP &amp; Career</a>
+                    <a href="resume-eng.pdf" target="_blank" rel="noopener noreferrer" class="ml-3 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-ink text-white hover:bg-tealbrand-700 transition-colors">
+                        CV (EN) ↗
+                    </a>
                 </div>
-                
-                <!-- Centered Navigation Links -->
-                <!-- Hidden on mobile, centered in col 2 on desktop -->
-                <div class="hidden sm:block col-span-1 justify-self-center">
-                    <!-- MODIFIED: Increased spacing between links from space-x-4 to space-x-6 -->
-                    <div class="flex space-x-6">
-                        <a href="#welcome" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Welcome</a>
-                        <a href="#engineering" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Engineering Course</a>
-                        <a href="#mobility" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">International Mobility</a>
-                        <a href="#sustainability" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Sustainability</a>
-                        <a href="#activities" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Activities</a>
-                        <a href="#career" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Career Development</a>
-                    </div>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <div class="sm:hidden absolute right-4 top-1/2 -translate-y-1/2">
-                    <button type="button" class="text-gray-500 hover:text-gray-700 focus:outline-none focus:text-gray-700" aria-label="Toggle menu">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                        </svg>
-                    </button>
-                    <!-- Add mobile dropdown menu here if you add JavaScript -->
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-tealbrand-600" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+                <a href="#welcome" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Welcome</a>
+                <a href="#engineering" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Engineering Course &amp; Projects</a>
+                <a href="#mobility" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">International Mobility</a>
+                <a href="#sustainability" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Sustainability &amp; Civic Engagement</a>
+                <a href="#activities" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Sport &amp; Activities</a>
+                <a href="#career" class="mobile-link block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">PPP &amp; Career Development</a>
+                <div class="pt-2 grid grid-cols-2 gap-2 px-3">
+                    <a href="resume-eng.pdf" target="_blank" rel="noopener noreferrer" class="text-center py-2 rounded-lg text-xs font-mono font-semibold bg-ink text-white">CV (EN)</a>
+                    <a href="ppp-presentation.pdf" target="_blank" rel="noopener noreferrer" class="text-center py-2 rounded-lg text-xs font-mono font-semibold bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-100">PPP Slides</a>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- Main Content Area -->
     <main>
-        
-        <!-- Section 1: Welcome -->
-        <section id="welcome" class="min-h-screen flex items-center bg-white pt-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div>
-                        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-                            Hello, I'm <span class="text-indigo-600">Mohamed Amine Sehail</span>.
+
+        <!-- ==================== SECTION 1: WELCOME ==================== -->
+        <section id="welcome" class="relative bg-white hero-grid border-b border-slate-200/80 overflow-hidden">
+            <!-- Subtle Mathematical Curve Silhouette (Expressive, Ultra-Restrained) -->
+            <svg class="pointer-events-none hidden lg:block absolute right-0 bottom-0 w-[520px] h-[220px] opacity-[0.07]" viewBox="0 0 520 220" fill="none" aria-hidden="true">
+                <path d="M0 190 Q90 140 175 155 T350 95 T520 40" stroke="#0F766E" stroke-width="2"/>
+                <path d="M0 205 Q100 175 190 130 T365 125 T520 65" stroke="#1D4ED8" stroke-width="1.5"/>
+                <path d="M0 175 Q110 110 210 145 T390 70 T520 90" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="5 5"/>
+            </svg>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 md:pt-20 md:pb-20 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <!-- Left Editorial Narrative -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-800 text-xs font-mono font-medium mb-6">
+                            <span class="w-2 h-2 rounded-full bg-tealbrand-600"></span>
+                            Open to Summer 2027 Internships (8–12 wks) · Applied Math, ML &amp; Data
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-ink tracking-tight leading-[1.1] mb-4">
+                            Mohamed Amine Sehail
                         </h1>
-                        <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-6">
-                            Computer science Student at ENSEEIHT
-                        </h2>
-                        <p class="text-lg text-gray-600 mb-8">
-                            Welcome to my ePortfolio. I am passionate about using technology to solve complex problems, with a strong interest in cybersecurity and Quant developpement. Explore my projects, goals, and experiences.
+
+                        <p class="font-serif italic text-2xl sm:text-[26px] text-tealbrand-700 leading-snug mb-5">
+                            Bridging applied mathematics, statistical machine learning, and high-performance computing.
                         </p>
-                        <a href="#engineering" class="inline-block bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300">
-                            Explore My Work
-                        </a>
-                        <a href="#career" class="ml-4 inline-block bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-300 transition duration-300">
-                            My Resume
-                        </a>
+
+                        <p class="text-base text-slate-600 leading-relaxed mb-8 max-w-2xl">
+                            I am a second-year (M1) Digital Sciences engineering student at <strong class="text-ink font-semibold">Toulouse INP-ENSEEIHT</strong> (<em>HPC &amp; Big Data</em> track), backed by <strong class="text-ink font-semibold">CPGE MP</strong> training. Through Stanford’s Design Thinking approach, I am building a coherent trajectory toward <strong>Applied Mathematics &amp; ML Research</strong> with a quantitative bridge to <strong>Quantitative Finance</strong> and scalable data systems.
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 mb-8">
+                            <a href="#career" class="inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-5 py-3 rounded-lg hover:bg-tealbrand-700 transition-colors shadow-sm">
+                                Explore PPP Dossier
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                            <a href="ppp-presentation.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-100 text-sm font-semibold px-5 py-3 rounded-lg hover:bg-tealbrand-100 transition-colors">
+                                PPP 8-Slide Deck (PDF) ↗
+                            </a>
+                            <a href="resume-eng.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-slate-700 border border-slate-300 text-sm font-semibold px-5 py-3 rounded-lg hover:border-slate-400 hover:text-ink transition-colors">
+                                Resume (EN)
+                            </a>
+                        </div>
+
+                        <!-- Contact & Social Links -->
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600">
+                            <a href="https://www.linkedin.com/in/mohamed-amine-sehail-365581308/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-tealbrand-700 transition-colors">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                LinkedIn
+                            </a>
+                            <a href="https://github.com/Med-sehail" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-tealbrand-700 transition-colors">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.546 1.378.202 2.398.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.85-2.339 4.695-4.566 4.942.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .267.18.577.688.48C19.135 20.165 22 16.418 22 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                                GitHub
+                            </a>
+                            <a href="mailto:mohamedamine.sehail@etup.inp-n7.fr" class="inline-flex items-center gap-2 font-mono text-xs sm:text-sm hover:text-tealbrand-700 transition-colors">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                mohamedamine.sehail@etup.inp-n7.fr
+                            </a>
+                        </div>
                     </div>
-                    
-                    <!-- Photo + Icons -->
-                    <div class="flex justify-center">
-                        <div class="flex flex-col items-center">
-                            <!-- Placeholder for a professional photo -->
-                            <div class="w-64 h-64 md:w-80 md:h-80 bg-gray-300 rounded-full flex items-center justify-center text-gray-500">
-                               <img class="rounded-full w-full h-full object-cover" src="IMG_0546.jpg" alt="A photo of me">
+
+                    <!-- Right Portrait Frame & Academic Snapshot -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-sm w-full max-w-sm">
+                            <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 relative">
+                                <img src="profile.jpg" alt="Portrait of Mohamed Amine Sehail" class="w-full h-full object-cover object-center">
+                                <div class="absolute bottom-3 left-3 right-3 bg-ink/85 backdrop-blur-sm text-white px-3 py-2 rounded-lg flex items-center justify-between text-xs font-mono">
+                                    <span>Toulouse, France</span>
+                                    <span class="text-tealbrand-100">Class of 2028</span>
+                                </div>
                             </div>
-                            
-                            <!-- Social Icons -->
-                            <div class="flex space-x-6 mt-6">
-                                <!-- LinkedIn Icon -->
-                                <a href="https://www.linkedin.com/in/mohamed-amine-sehail-365581308/" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-indigo-600 transition duration-300" title="LinkedIn">
-                                    <span class="sr-only">LinkedIn</span>
-                                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                                    </svg>
-                                </a>
-                                <!-- GitHub Icon -->
-                                <a href="https://github.com/Med-sehail" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-indigo-600 transition duration-300" title="GitHub">
-                                    <span class="sr-only">GitHub</span>
-                                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.546 1.378.202 2.398.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.85-2.339 4.695-4.566 4.942.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .267.18.577.688.48C19.135 20.165 22 16.418 22 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/>
-                                    </svg>
-                                </a>
+                            <div class="mt-3.5 grid grid-cols-2 gap-2 text-center">
+                                <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                                    <span class="block font-mono text-[10px] text-slate-500 uppercase">Track</span>
+                                    <span class="block text-sm font-bold text-ink">HPC &amp; Big Data</span>
+                                </div>
+                                <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                                    <span class="block font-mono text-[10px] text-slate-500 uppercase">Foundation</span>
+                                    <span class="block text-sm font-bold text-ink">CPGE MP · Bac TB</span>
+                                </div>
+                                <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                                    <span class="block font-mono text-[10px] text-slate-500 uppercase">3A Target</span>
+                                    <span class="block text-sm font-bold text-tealbrand-700">M2 HPC &amp; Big Data</span>
+                                </div>
+                                <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                                    <span class="block font-mono text-[10px] text-slate-500 uppercase">Languages</span>
+                                    <span class="block text-sm font-bold text-ink">AR · FR · EN · DE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Quick-Access Jury Dossier Bar (1-Click Access to Every Key Deliverable) -->
+                <div class="mt-14 pt-8 border-t border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Quick-Access Jury &amp; Recruiter Dossier (PDF)</span>
+                        <span class="font-mono text-xs text-tealbrand-700">Updated for M1 S7 · January 2027</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <a href="ppp-presentation.pdf" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-tealbrand-600 hover:bg-tealbrand-50/40 transition-all">
+                            <span class="block font-mono text-[11px] text-tealbrand-700 font-semibold">01 · PRESENTATION</span>
+                            <span class="block text-sm font-bold text-ink mt-0.5 group-hover:text-tealbrand-800">PPP Slides (8p) ↗</span>
+                        </a>
+                        <a href="resume-eng.pdf" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-ink hover:bg-white transition-all">
+                            <span class="block font-mono text-[11px] text-slate-500 font-semibold">02 · RESUME (EN)</span>
+                            <span class="block text-sm font-bold text-ink mt-0.5">English LaTeX CV ↗</span>
+                        </a>
+                        <a href="resume-fr.pdf" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-ink hover:bg-white transition-all">
+                            <span class="block font-mono text-[11px] text-slate-500 font-semibold">03 · CV (FR)</span>
+                            <span class="block text-sm font-bold text-ink mt-0.5">CV Français LaTeX ↗</span>
+                        </a>
+                        <a href="s6-internship-report.pdf" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-600 hover:bg-blue-50/30 transition-all">
+                            <span class="block font-mono text-[11px] text-blue-700 font-semibold">04 · S6 REPORT</span>
+                            <span class="block text-sm font-bold text-ink mt-0.5">BLM Promotions ↗</span>
+                        </a>
+                        <a href="cover-letter-fr.pdf" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-600 hover:bg-indigo-50/30 transition-all col-span-2 sm:col-span-1">
+                            <span class="block font-mono text-[11px] text-indigo-700 font-semibold">05 · COVER LETTERS</span>
+                            <span class="block text-sm font-bold text-ink mt-0.5">AFNOR FR &amp; EN ↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: ENGINEERING COURSE & PROJECTS ==================== -->
+        <section id="engineering" class="py-20 bg-slate-50 border-b border-slate-200/80 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-tealbrand-700">01 — Engineering Coursework &amp; Productions</span>
+                        <h2 class="text-3xl font-bold text-ink mt-2 mb-3">Academic Rigor &amp; Technical Projects</h2>
+                        <p class="text-slate-600">
+                            Structured around STAR narratives — showing context, mathematical formulation, implementation choices, and transferable lessons learned.
+                        </p>
+                    </div>
+
+                    <!-- Sub-tabs (Class 5 Slide 32: Engineering course + sub-tabs) -->
+                    <div class="inline-flex flex-wrap sm:flex-nowrap shrink-0 rounded-xl border border-slate-200 bg-white p-1 self-start" role="tablist" aria-label="Engineering sections">
+                        <button type="button" role="tab" aria-selected="true" data-group="eng" data-target="eng-projects" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">Projects (STAR)</button>
+                        <button type="button" role="tab" aria-selected="false" data-group="eng" data-target="eng-curriculum" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">Curriculum &amp; 3A M2</button>
+                        <button type="button" role="tab" aria-selected="false" data-group="eng" data-target="eng-stack" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">Technical Stack</button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 1: FEATURED PROJECTS WITH EXPANDABLE STAR DEEP-DIVES -->
+                <div id="eng-projects" data-panel-group="eng" class="space-y-8">
+                    <div class="grid md:grid-cols-3 gap-7">
+
+                        <!-- Project 1 -->
+                        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-tealbrand-600/50 hover:shadow-md transition-all">
+                            <div class="h-40 bg-ink relative flex items-center justify-center p-5 overflow-hidden">
+                                <svg class="w-full h-full" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+                                    <path d="M10 100 H310 M10 70 H310 M10 40 H310" stroke="#1E293B" stroke-width="1"/>
+                                    <path d="M16 92 L52 78 L88 84 L124 62 L160 68 L196 44 L232 50 L268 28 L302 22" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M196 44 L232 42 L268 24 L302 18" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+                                    <path d="M196 44 L232 34 L268 15 L302 10 L302 32 L268 38 L232 58 Z" fill="#14B8A6" fill-opacity="0.14"/>
+                                    <line x1="196" y1="12" x2="196" y2="108" stroke="#94A3B8" stroke-dasharray="3 3" stroke-width="1"/>
+                                    <text x="202" y="106" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">walk-forward CV</text>
+                                </svg>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs font-semibold text-tealbrand-700">DATA &amp; ML · 2026</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-100">Active Build</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-ink mb-2">Statistical ML &amp; Time-Series Pipeline</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    End-to-end ETL and forecasting benchmark comparing regularized linear models, gradient boosting, and PyTorch neural architectures under strict walk-forward cross-validation.
+                                </p>
+
+                                <details class="mt-auto mb-4 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600">
+                                    <summary class="flex items-center justify-between cursor-pointer font-mono font-semibold text-ink">
+                                        <span>STAR Technical Deep-Dive</span>
+                                        <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                    </summary>
+                                    <div class="mt-3 pt-3 border-t border-slate-200 space-y-2 leading-relaxed">
+                                        <p><strong class="text-ink">Problem:</strong> Standard k-fold CV leaks future signal on sequential data, inflating validation metrics.</p>
+                                        <p><strong class="text-ink">Method:</strong> Modular Python/SQL ingestion + lag/rolling features evaluated strictly via expanding-window walk-forward splits (RMSE, MAE, residual diagnostics).</p>
+                                        <p><strong class="text-ink">Lesson:</strong> Reproducible data pipelines and honest validation matter more than model complexity alone.</p>
+                                    </div>
+                                </details>
+
+                                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">PyTorch</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">scikit-learn</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">SQL</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 2 -->
+                        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-blue-600/50 hover:shadow-md transition-all">
+                            <div class="h-40 bg-ink relative flex items-center justify-center p-5 overflow-hidden">
+                                <svg class="w-full h-full" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+                                    <path d="M10 95 H310 M10 60 H310 M10 25 H310" stroke="#1E293B" stroke-width="1"/>
+                                    <path d="M20 75 Q70 68 115 56 T210 38 T302 20" stroke="#60A5FA" stroke-width="2" opacity="0.9"/>
+                                    <path d="M20 75 Q68 85 120 70 T215 62 T302 48" stroke="#38BDF8" stroke-width="1.8" opacity="0.75"/>
+                                    <path d="M20 75 Q75 55 125 66 T220 28 T302 36" stroke="#14B8A6" stroke-width="1.8" opacity="0.8"/>
+                                    <path d="M20 75 Q80 92 130 88 T225 78 T302 82" stroke="#818CF8" stroke-width="1.5" opacity="0.6"/>
+                                    <circle cx="20" cy="75" r="3.5" fill="#F8FAFC"/>
+                                    <text x="195" y="108" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">O(N^-1/2) · OpenMP</text>
+                                </svg>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs font-semibold text-blue-700">APPLIED MATH &amp; HPC · 2026</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-100">Active Build</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-ink mb-2">Parallel Monte Carlo SDE Engine</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Stochastic differential equation simulator with variance-reduction methods, accelerated using NumPy vectorization and multi-threaded C/OpenMP kernels.
+                                </p>
+
+                                <details class="mt-auto mb-4 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600">
+                                    <summary class="flex items-center justify-between cursor-pointer font-mono font-semibold text-ink">
+                                        <span>STAR Technical Deep-Dive</span>
+                                        <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                    </summary>
+                                    <div class="mt-3 pt-3 border-t border-slate-200 space-y-2 leading-relaxed">
+                                        <p><strong class="text-ink">Problem:</strong> Naive Monte Carlo converges at O(N<sup>-1/2</sup>), requiring 4x trajectories to halve statistical error.</p>
+                                        <p><strong class="text-ink">Method:</strong> Euler-Maruyama SDE discretization paired with antithetic &amp; control variates, plus C/OpenMP parallel loops for strong-scaling benchmarks.</p>
+                                        <p><strong class="text-ink">Lesson:</strong> Variance reduction + HPC directly bridges scientific modeling and quantitative finance sensitivity analysis (Greeks).</p>
+                                    </div>
+                                </details>
+
+                                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">C / OpenMP</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">NumPy</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">SDEs</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 3 -->
+                        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-indigo-600/50 hover:shadow-md transition-all">
+                            <div class="h-40 bg-ink relative flex items-center justify-center p-5 overflow-hidden">
+                                <svg class="w-full h-full" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+                                    <circle cx="110" cy="60" r="44" stroke="#334155" stroke-width="1.2"/>
+                                    <circle cx="110" cy="60" r="30" stroke="#14B8A6" stroke-width="1.4" stroke-dasharray="4 3"/>
+                                    <circle cx="110" cy="60" r="15" stroke="#60A5FA" stroke-width="1.6"/>
+                                    <circle cx="110" cy="60" r="3.5" fill="#F8FAFC"/>
+                                    <path d="M180 86 Q210 30 240 60 T300 34" stroke="#818CF8" stroke-width="2" fill="none"/>
+                                    <path d="M180 60 H300" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                    <text x="180" y="108" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">Zernike PSF Correction</text>
+                                </svg>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs font-semibold text-indigo-700">CPGE TIPE · 2024–2025</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Defended</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-ink mb-2">Adaptive Optics: Wavefront Modeling</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Mathematical modeling and Python simulation of atmospheric turbulence phase aberrations and closed-loop deformable-mirror astronomical correction.
+                                </p>
+
+                                <details class="mt-auto mb-4 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600">
+                                    <summary class="flex items-center justify-between cursor-pointer font-mono font-semibold text-ink">
+                                        <span>STAR Technical Deep-Dive</span>
+                                        <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                    </summary>
+                                    <div class="mt-3 pt-3 border-t border-slate-200 space-y-2 leading-relaxed">
+                                        <p><strong class="text-ink">Problem:</strong> Atmospheric turbulence distorts incoming wavefronts, degrading ground-based telescope resolution.</p>
+                                        <p><strong class="text-ink">Method:</strong> Expanded phase screens on an orthogonal Zernike polynomial basis; simulated closed-loop reconstruction and Point-Spread Function (PSF) recovery in NumPy/SciPy.</p>
+                                        <p><strong class="text-ink">Outcome:</strong> Defended mathematical derivations and noise-sensitivity diagnostics before the national CPGE jury.</p>
+                                    </div>
+                                </details>
+
+                                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Python</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">SciPy</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Matplotlib</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Inverse Prob.</span>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 2: CURRICULUM & 3A M2 STRATEGY -->
+                <div id="eng-curriculum" data-panel-group="eng" class="hidden space-y-8">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl border border-slate-200 p-6">
+                            <span class="font-mono text-xs text-tealbrand-700 font-semibold">2025 – 2028 · M1 (2A)</span>
+                            <h3 class="text-lg font-bold text-ink mt-1">Toulouse INP-ENSEEIHT</h3>
+                            <p class="text-sm text-slate-500 mb-3">Digital Sciences (SN) — HPC &amp; Big Data</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Core coursework in numerical linear algebra, mathematical optimization &amp; operations research, probability &amp; statistical ML, parallel computing, and scalable data algorithms.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-6">
+                            <span class="font-mono text-xs text-blue-700 font-semibold">2023 – 2025 · CPGE MP</span>
+                            <h3 class="text-lg font-bold text-ink mt-1">Lycée Moulay Abdellah, Safi</h3>
+                            <p class="text-sm text-slate-500 mb-3">Mathematics &amp; Physics Preparatory Classes</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Intensive undergraduate mathematical training for French Grandes Écoles exams: real &amp; functional analysis, linear algebra, probability theory, theoretical physics, and algorithmics.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-6">
+                            <span class="font-mono text-xs text-slate-500 font-semibold">2023 · HIGHEST DISTINCTION</span>
+                            <h3 class="text-lg font-bold text-ink mt-1">Lycée El Khawarizmi, Safi</h3>
+                            <p class="text-sm text-slate-500 mb-3">Scientific Baccalaureate — Mention Très Bien</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Graduated with Highest Distinction (<em>Mention Très Bien</em>), establishing the analytical rigor and self-discipline that underpin my engineering trajectory.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Planned 3A (M2) HPC & Big Data Transferability Matrix -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                            <div>
+                                <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">Planned 3A (M2) Choice — ENSEEIHT SN</span>
+                                <h3 class="text-xl font-bold text-ink mt-1">Why "HPC &amp; Big Data" Bridges Both Career Paths</h3>
+                            </div>
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-100 self-start">S9 Syllabus Mapping</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="grid md:grid-cols-12 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70 items-center">
+                                <div class="md:col-span-5">
+                                    <h4 class="font-bold text-ink text-sm">High-Performance Scientific Computing (HPSC)</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Iterative linear algebra · Parallel HPC algorithms · Global optimization</p>
+                                </div>
+                                <div class="md:col-span-7 grid sm:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-2.5 rounded-lg bg-white border border-tealbrand-100 text-tealbrand-800"><strong>Plan A (Research):</strong> Scalable training &amp; PDE/scientific solvers</div>
+                                    <div class="p-2.5 rounded-lg bg-white border border-blue-100 text-blue-800"><strong>Plan B (Quant):</strong> Fast Monte Carlo &amp; low-latency pricing</div>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-12 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70 items-center">
+                                <div class="md:col-span-5">
+                                    <h4 class="font-bold text-ink text-sm">Advanced Statistical ML &amp; Reinforcement Learning</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Multi-model statistics · Deep Learning · Graph networks · RL</p>
+                                </div>
+                                <div class="md:col-span-7 grid sm:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-2.5 rounded-lg bg-white border border-tealbrand-100 text-tealbrand-800"><strong>Plan A (Research):</strong> Statistical learning theory &amp; deep models</div>
+                                    <div class="p-2.5 rounded-lg bg-white border border-blue-100 text-blue-800"><strong>Plan B (Quant):</strong> Statistical alpha, regime shifts &amp; execution</div>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-12 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70 items-center">
+                                <div class="md:col-span-5">
+                                    <h4 class="font-bold text-ink text-sm">Inverse Problems &amp; Stochastic Filtering</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Data assimilation · Bayesian inference · Stochastic filtering</p>
+                                </div>
+                                <div class="md:col-span-7 grid sm:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-2.5 rounded-lg bg-white border border-tealbrand-100 text-tealbrand-800"><strong>Plan A (Research):</strong> Uncertainty quantification &amp; hybrid AI</div>
+                                    <div class="p-2.5 rounded-lg bg-white border border-blue-100 text-blue-800"><strong>Plan B (Quant):</strong> Stochastic volatility calibration &amp; risk</div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Section 2: Engineering Course -->
-        <section id="engineering" class="bg-gray-50 py-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Engineering Coursework & Projects</h2>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    
-                    <!-- MODIFIED: Project Card 1 (TIPE) - Translated -->
-                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition duration-300">
-                        <div class="w-full h-48 bg-gray-300 flex items-center justify-center text-gray-500">
-                            <img src="https://planete-telescope.fr/wp-content/uploads/2025/04/telescope-seul-devant-le-ciel.jpg" alt="Telescipe image" class="w-full h-56 object-cover">
+                <!-- SUB-TAB 3: TECHNICAL STACK -->
+                <div id="eng-stack" data-panel-group="eng" class="hidden">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                            <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">Theory &amp; Modeling</span>
+                            <h3 class="text-lg font-bold text-ink mt-1 mb-4">Applied Mathematics &amp; ML</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-800 font-mono text-xs">Numerical Linear Algebra</span>
+                                <span class="px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-800 font-mono text-xs">Optimization</span>
+                                <span class="px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-800 font-mono text-xs">Probability &amp; Statistics</span>
+                                <span class="px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-800 font-mono text-xs">Statistical Learning</span>
+                                <span class="px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-800 font-mono text-xs">Time-Series Analysis</span>
+                                <span class="px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-800 font-mono text-xs">Monte Carlo &amp; SDEs</span>
+                            </div>
                         </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">TIPE: Adaptive Optics</h3>
-                            <p class="text-gray-600 mb-4">
-                                Improving observation quality. Simulations with Python to model and correct atmospheric aberrations.
-                            </p>
-                            <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Python</span>
-                            <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Simulation</span>
-                            <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Optics</span>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                            <span class="font-mono text-xs font-semibold text-blue-700 uppercase">Scientific Computing</span>
+                            <h3 class="text-lg font-bold text-ink mt-1 mb-4">Programming &amp; Libraries</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">Python</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">NumPy / SciPy</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">Pandas</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">PyTorch</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">scikit-learn</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">C</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">Java</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">Julia</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">MATLAB</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">Ada</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 font-mono text-xs">SQL</span>
+                            </div>
                         </div>
-                    </div>
-
-                    <!-- MODIFIED: Project Card 2 (Beginner Python) - Translated -->
-                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition duration-300">
-                        <div class="w-full h-48 bg-gray-300 flex items-center justify-center text-gray-500">
-                            <img src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Picture10?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=1600&hei=686&qlt=100&fmt=png-alpha&fit=constrain" alt="File organizer" class="w-full h-56 object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Automated File Organizer</h3>
-                            <p class="text-gray-600 mb-4">
-                                Python script that automatically sorts files in a folder (e.g., Downloads) into subfolders based on their file type (.pdf, .jpg, .py).
-                            </p>
-                            <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Python</span>
-                            <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Automation</span>
-                            <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Scripting</span>
-                        </div>
-                    </div>
-
-                    <!-- Project Card Example 3 (Placeholder) - Translated -->
-
-                </div>
-            </div>
-        </section>
-
-        <!-- MODIFIED: Section 3: International Mobility - Translated -->
-        <section id="mobility" class="bg-white py-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">International Mobility Objectives</h2>
-                <div class="grid md:grid-cols-2 gap-10">
-
-                    <!-- Objective 1: KUAS -->
-                    <div class="bg-gray-50 rounded-lg shadow-xl overflow-hidden">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/KUAS_logo_vector.svg/1200px-KUAS_logo_vector.svg.png" alt="Kyoto University of Advanced Science" class="w-full h-56 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-bold mb-3">Kyoto University of Advanced Science (KUAS), Japan</h3>
-                            <p class="text-gray-700">
-                                As a fan of the japanese culture, i would love to take such an experience. On the other hand, this experience would provide me with a unique perspective on industrial and IoT systems security, key areas of cybersecurity.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Objective 2: FHNW -->
-                    <div class="bg-gray-50 rounded-lg shadow-xl overflow-hidden">
-                        <img src="https://ingreenproject.eu/wp-content/uploads/fnnw_400px.png" alt="FHNW University, Switzerland" class="w-full h-56 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-bold mb-3">FHNW Fachhochschule Nordwestschweiz, Switzerland</h3>
-                            <p class="text-gray-700 mb-4">
-                                 Switzerland is a hub of engineering excellence and a global financial center and FHNW offers renowned programs in computer science and information security.
-                            </p>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                            <span class="font-mono text-xs font-semibold text-indigo-700 uppercase">Systems &amp; Workflow</span>
+                            <h3 class="text-lg font-bold text-ink mt-1 mb-4">HPC, Data &amp; Reproducibility</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-mono text-xs">OpenMP / MPI</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-mono text-xs">ETL Pipelines</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-mono text-xs">Git &amp; GitHub</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-mono text-xs">Linux / Bash</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-mono text-xs">LaTeX</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-mono text-xs">Jupyter</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </section>
 
-        <!-- Section 4: Sustainability & Civic Engagement - Translated -->
-        <section id="sustainability" class="bg-gray-50 py-16">
+        <!-- ==================== SECTION 3: INTERNATIONAL MOBILITY ==================== -->
+        <section id="mobility" class="py-20 bg-white border-b border-slate-200/80 reveal">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Sustainability & Civic Engagement</h2>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <!-- Sustainability -->
-                    <div class="bg-white rounded-lg shadow-lg p-6">
-                        <h3 class="text-2xl font-bold mb-4 text-green-700">Focus on Sustainability</h3>
-                        <p class="text-gray-600 mb-4">
-                            As an engineer, I believe we have a responsibility to create sustainable solutions. I have focused my work on this by...
-                        </p>
-                        <ul class="list-disc list-inside text-gray-600 space-y-2">
-                            <li>Participating in "Fresque de Climat".</li>
-                            <li>Cleaning my high school.</li>
-                        </ul>
-                    </div>
-                    <!-- Civic Engagement -->
-                    <div class="bg-white rounded-lg shadow-lg p-6">
-                        <h3 class="text-2xl font-bold mb-4 text-blue-700">Civic Engagement</h3>
-                        <p class="text-gray-600 mb-4">
-                            I am an active member of my community.
-                        </p>
-                        <ul class="list-disc list-inside text-gray-600 space-y-2">
-                            <li>Attending "Procès de King Kong".</li>
-                         
-                            <li>Participating in "Fresque de Climat".</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- MODIFIED: Section 5: Sport & Other Activities - Translated -->
-        <section id="activities" class="bg-white py-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Sport & Other Activities</h2>
-                <p class="text-xl text-center text-gray-600 mb-10">
-                    I believe in a balanced life. My activities outside the classroom have taught me leadership, teamwork, and discipline.
-                </p>
-                <div class="grid md:grid-cols-3 gap-8 text-center">
-                    <!-- Activity 1: Sports -->
-                    <div class="bg-gray-50 rounded-lg shadow-lg p-6">
-                        <div class="text-indigo-600 mb-4">
-                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.29V18H9v-1.71c-1.68-.22-3.23-1.12-4.39-2.43l1.2-1.2c.9.99 2.07 1.63 3.19 1.8v-3.22c-1.9-.39-3.3-1.89-3.3-3.94C5.7 8.01 7.11 6.5 9 6.29V5h2v1.29c1.68.22 3.23 1.12 4.39 2.43l-1.2 1.2c-.9-.99-2.07-1.63-3.19-1.8v3.22c1.9.39 3.3 1.89 3.3 3.94 0 2.59-2.11 4.7-4.7 4.7z"></path></svg>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Sports: Football & Swimming</h3>
-                        <p class="text-gray-600">Active member of the football club and a regular swimmer. Promotes teamwork and discipline.</p>
-                    </div>
-                    <!-- Activity 2: Clubs -->
-                    <div class="bg-gray-50 rounded-lg shadow-lg p-6">
-                        <div class="text-indigo-600 mb-4">
-                             <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-2.238M4 20h5v-2a3 3 0 00-5.356-2.238M12 11a4 4 0 100-8 4 4 0 000 8zm0 2a2 2 0 100-4 2 2 0 000 4zm0 4a2 2 0 100-4 2 2 0 000 4z"></path></svg>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Clubs: 7Fault (GameDev) & Football</h3>
-                        <p class="text-gray-600">Exploring game development logic and teamwork with 7Fault and the football club.</p>
-                    </div>
-                    <!-- Activity 3: Hobbies -->
-                    <div class="bg-gray-50 rounded-lg shadow-lg p-6">
-                        <div class="text-indigo-600 mb-4">
-                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Hobbies: Gaming & Gamedev</h3>
-                        <p class="text-gray-600">Passionate about video games, both as a player and a creator. Actively learning game design.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 6: Career Development -->
-        <section id="career" class="bg-gray-50 py-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Career Development</h2>
-                <div class="bg-white rounded-lg shadow-xl p-8 md:p-12">
-
-                    <!-- Career Objective -->
-                    <div class="mb-10">
-                        <h3 class="text-2xl font-bold mb-4">Career Objective</h3>
-                        <p class="text-lg text-gray-700 bg-indigo-50 p-4 rounded-lg">
-                            "I am currently navigating my choice between becoming a Quant developper, a cybersecurity architect or an AI/Machine learning engineer."
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-tealbrand-700">02 — International Mobility (CTI 2022)</span>
+                        <h2 class="text-3xl font-bold text-ink mt-2 mb-3">Three Career-Aligned Mobility Scenarios</h2>
+                        <p class="text-slate-600">
+                            Targeting <strong>20–24 weeks abroad</strong> (comfortably exceeding the 17-week CTI engineering graduation threshold) via confirmed ENSEEIHT academic partners or international research internships.
                         </p>
                     </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-mono shrink-0">
+                        <div class="flex items-center justify-between gap-6 text-slate-600 mb-1.5">
+                            <span>CTI Min: 17 wks</span>
+                            <span class="text-tealbrand-700 font-semibold">Target: 20–24 wks</span>
+                        </div>
+                        <div class="w-48 h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-tealbrand-600 rounded-full" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
 
-                    <!-- Pitch Video -->
-                    <div class="mb-10">
-                        <h3 class="text-2xl font-bold mb-4">My Pitch Video</h3>
-                        <a href="https://youtu.be/CCc49DqcCtM" class="inline-block text-center bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300">
-                            My pitch video
-                        </a>
+                <!-- 3 Mobility Destinations -->
+                <div class="grid md:grid-cols-3 gap-7">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs font-semibold text-tealbrand-700">OPTION 1 · SWITZERLAND</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">~20 weeks</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-1">EPFL (Lausanne) / FHNW</h3>
+                        <p class="text-xs font-mono text-slate-500 mb-4">Aligned with Plan A (Research) &amp; Plan B (Quant)</p>
+                        <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-4">
+                            Confirmed ENSEEIHT partner offering world-class Applied Math &amp; ML laboratories alongside direct proximity to Zurich and Geneva quantitative finance and tech ecosystems. Strengthens my German basics (A2) alongside French and English.
+                        </p>
+                        <div class="pt-3 border-t border-slate-200 text-xs font-semibold text-tealbrand-800">
+                            Target: S9 Exchange Semester or Research PFE
+                        </div>
                     </div>
-                    
-                    <h3 class="text-2xl font-bold mb-4">Internship & Work Experience</h3>
-                    <!-- Experience 1 -->
-                    <div class="mb-8">
-                        <h4 class="text-xl font-semibold">Here i will be posting my professional experience.</h4>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs font-semibold text-blue-700">OPTION 2 · CANADA</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">18–20 weeks</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-1">Polytechnique Montréal (Mila)</h3>
+                        <p class="text-xs font-mono text-slate-500 mb-4">Aligned with Plan A (ML Research) &amp; Plan C (HPC)</p>
+                        <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-4">
+                            Confirmed ENSEEIHT partner at the heart of Montréal’s global AI research ecosystem (Mila). Ideal for statistical learning theory, optimization, and HPC engineering in a bilingual English/French academic culture.
+                        </p>
+                        <div class="pt-3 border-t border-slate-200 text-xs font-semibold text-blue-800">
+                            Target: S9 Partner Exchange or ML Lab PFE
+                        </div>
                     </div>
-                    
-                    <!-- My Resume & Contact -->
-                    <h3 class="text-2xl font-bold mt-12 mb-4">My Resume & Contact</h3>
-                    <p class="text-lg text-gray-600 mb-6">
-                        I am actively seeking internship opportunities for Summer 2026 and full-time positions upon graduation in 2028.
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs font-semibold text-indigo-700">OPTION 3 · UNITED KINGDOM</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">20–24 weeks</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-1">Imperial College London / Hub</h3>
+                        <p class="text-xs font-mono text-slate-500 mb-4">Aligned with Plan B (Quant) &amp; Plan A (Math/ML)</p>
+                        <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-4">
+                            Confirmed ENSEEIHT partner renowned for mathematics, machine learning, and mathematical finance. Full English immersion pushing toward professional C1 fluency inside Europe’s largest quantitative hub.
+                        </p>
+                        <div class="pt-3 border-t border-slate-200 text-xs font-semibold text-indigo-800">
+                            Target: 3A Exchange / MSc Bridge or 6-Month PFE
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: SUSTAINABILITY & CIVIC ENGAGEMENT ==================== -->
+        <section id="sustainability" class="py-20 bg-slate-50 border-b border-slate-200/80 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-2xl mb-12">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-tealbrand-700">03 — Corporate Social Responsibility (RSE)</span>
+                    <h2 class="text-3xl font-bold text-ink mt-2 mb-3">Sustainability &amp; Civic Engagement</h2>
+                    <p class="text-slate-600">
+                        Connecting environmental responsibility, community involvement, and algorithmic frugality across my S5–S9 ENSEEIHT trajectory.
                     </p>
-                    <!-- Two Resume Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="resume-fr.pdf" class="inline-block text-center bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300">
-                            Download Resume (FR)
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-7 mb-8">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-7">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-9 h-9 rounded-lg bg-tealbrand-50 text-tealbrand-700 flex items-center justify-center font-mono text-sm font-bold">01</span>
+                            <h3 class="text-xl font-bold text-ink">Environmental Sustainability &amp; Frugal HPC</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Training large AI models and running intensive simulations carry substantial energy footprints. Applied mathematics offers a concrete lever for sustainability: variance reduction, cleaner numerical solvers, and frugal models that achieve higher accuracy with far less compute.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><span class="text-tealbrand-600 font-bold">•</span><span><strong>Climate Fresk (<em>Fresque du Climat</em>):</strong> Collaborative systems workshop analyzing IPCC climate mechanics and engineering trade-offs.</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-tealbrand-600 font-bold">•</span><span><strong>High-School Environmental Cleanup:</strong> Collective campus action promoting waste reduction and shared environmental stewardship.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-7">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-mono text-sm font-bold">02</span>
+                            <h3 class="text-xl font-bold text-ink">Civic &amp; Ethical Engagement</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Technical excellence must go hand in hand with fairness, inclusion, and accountability — especially in fields like machine learning and financial modeling where algorithms affect real people.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><span class="text-blue-600 font-bold">•</span><span><strong>Capitole du Libre (Volunteer at ENSEEIHT):</strong> Volunteered at the major open-source &amp; free-software conference hosted at Toulouse INP-ENSEEIHT, supporting event logistics, welcoming speakers and attendees, and promoting open scientific and technical communities.</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-blue-600 font-bold">•</span><span><strong><em>Procès de King Kong</em>:</strong> Participated in this civic awareness session examining gender bias, inclusion, and professional culture in engineering.</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-blue-600 font-bold">•</span><span><strong>Next Civic Commitments:</strong> Continuing campus &amp; community volunteering toward the mandatory <strong>40-hour Civic Engagement</strong> credit ahead of S9.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- S5 -> S9 RSE Roadmap Strip -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <span class="font-mono text-xs font-semibold text-slate-500 uppercase">ENSEEIHT RSE Validation Trajectory (S5 – S9)</span>
+                    <div class="mt-4 grid sm:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-tealbrand-50/70 border border-tealbrand-100">
+                            <span class="font-mono text-xs font-bold text-tealbrand-800">S5–S7 · COMPLETED</span>
+                            <p class="font-semibold text-ink mt-1">Capitole du Libre, Climate Fresk &amp; Procès de King Kong</p>
+                            <p class="text-xs text-slate-600 mt-1">Event volunteering at N7 + climate &amp; inclusion workshops.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                            <span class="font-mono text-xs font-bold text-blue-800">S7–S8 · IN PROGRESS</span>
+                            <p class="font-semibold text-ink mt-1">40h Civic Engagement &amp; Frugal HPC</p>
+                            <p class="text-xs text-slate-600 mt-1">Accumulating verified civic hours + green computing focus.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="font-mono text-xs font-bold text-slate-600">JANUARY S9 · MILESTONE</span>
+                            <p class="font-semibold text-ink mt-1">English RSE Poster Defense</p>
+                            <p class="text-xs text-slate-600 mt-1">Formal diploma validation of civic &amp; RSE impact.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: SPORT & OTHER ACTIVITIES ==================== -->
+        <section id="activities" class="py-20 bg-white border-b border-slate-200/80 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-2xl mb-12">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-tealbrand-700">04 — Personal Balance &amp; Transferable Soft Skills</span>
+                    <h2 class="text-3xl font-bold text-ink mt-2 mb-3">Sport &amp; Extracurricular Activities</h2>
+                    <p class="text-slate-600">
+                        Consistent athletics and collaborative student associations cultivate the composure, discipline, and teamwork needed for high-intensity research and engineering.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-7">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6">
+                        <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-tealbrand-700 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4l2.5 2-1 3h-3l-1-3L12 6z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-ink mb-2">ENSEEIHT Football Club</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Active player in the school football club — sharpening fast tactical reading, real-time communication, and collective accountability under pressure.
+                        </p>
+                        <span class="inline-block font-mono text-[11px] px-2.5 py-1 rounded bg-white border border-slate-200 text-tealbrand-800">Teamwork · Stress Composure</span>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6">
+                        <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-blue-700 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2M3 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2M14 7a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-ink mb-2">Swimming</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Regular endurance training built around pacing, technique, and consistency — sustaining focus during intensive exam periods and project sprints.
+                        </p>
+                        <span class="inline-block font-mono text-[11px] px-2.5 py-1 rounded bg-white border border-slate-200 text-blue-800">Endurance · Self-Discipline</span>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6">
+                        <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-indigo-700 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l-2-1v-2.5"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-ink mb-2">7Fault (GameDev Club)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Exploring interactive simulation mechanics, state logic, and creative prototyping alongside fellow ENSEEIHT digital sciences students.
+                        </p>
+                        <span class="inline-block font-mono text-[11px] px-2.5 py-1 rounded bg-white border border-slate-200 text-indigo-800">Systems Thinking · Creativity</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 6: CAREER DEVELOPMENT & PPP CAREER PROJECT ==================== -->
+        <section id="career" class="py-20 bg-slate-50 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-3xl mb-8">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-tealbrand-700">05 — Personal Professional Project (PPP · M1 S7)</span>
+                    <h2 class="text-3xl font-bold text-ink mt-2 mb-3">Career Development &amp; PPP Career Project</h2>
+                    <p class="text-slate-600">
+                        Built with Stanford’s Design Thinking framework (Burnett &amp; Evans) — integrating my three Odyssey Plans, WEF 2025 labor-market research, mentor field prototyping, S6 internship report, 8-slide jury deck, and EN/FR application kit.
+                    </p>
+                </div>
+
+                <!-- PPP Sub-Tab Navigation (Class 1 Slide 14 & Class 5 Slide 32) -->
+                <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 mb-8" role="tablist" aria-label="PPP Career Project sections">
+                    <button type="button" role="tab" aria-selected="true" data-group="ppp" data-target="ppp-vision" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">01 · Vision &amp; Market</button>
+                    <button type="button" role="tab" aria-selected="false" data-group="ppp" data-target="ppp-deck" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">02 · Jury Deck &amp; Pitch</button>
+                    <button type="button" role="tab" aria-selected="false" data-group="ppp" data-target="ppp-internships" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">03 · Internships &amp; S6</button>
+                    <button type="button" role="tab" aria-selected="false" data-group="ppp" data-target="ppp-mentors" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">04 · Mentor Interviews</button>
+                    <button type="button" role="tab" aria-selected="false" data-group="ppp" data-target="ppp-docs" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-slate-600 border border-transparent transition-all">05 · CVs &amp; Cover Letters</button>
+                </div>
+
+                <!-- ===== PPP TAB 1: DESIGN THINKING VISION, ODYSSEY PLANS & WEF MARKET DATA ===== -->
+                <div id="ppp-vision" data-panel-group="ppp" class="space-y-8">
+                    <!-- Define Statement -->
+                    <div class="bg-ink text-white rounded-2xl p-6 md:p-8">
+                        <span class="font-mono text-xs text-tealbrand-100 uppercase tracking-wider">Stanford Design Thinking — Define Statement</span>
+                        <p class="mt-3 font-serif italic text-xl md:text-2xl leading-relaxed text-slate-100">
+                            “As a future Toulouse INP-ENSEEIHT HPC &amp; Big Data engineer, I need hands-on research and quantitative prototyping during S8–S10 so I can make an evidence-based choice between an Applied Mathematics &amp; Machine Learning Research track and Quantitative Finance.”
+                        </p>
+                    </div>
+
+                    <!-- 3 Odyssey Plans with Interactive Switcher -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-ink">Three Five-Year Odyssey Plans (2026–2031)</h3>
+                                <p class="text-sm text-slate-500 mt-0.5">All three paths converge on the same 2027–2028 core: ENSEEIHT 3A HPC &amp; Big Data + Statistical ML + C/Python HPC.</p>
+                            </div>
+                            <div class="inline-flex flex-wrap sm:flex-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 p-1 self-start" role="tablist" aria-label="Odyssey Plans">
+                                <button type="button" role="tab" aria-selected="true" data-group="odyssey" data-target="plan-a" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-mono font-semibold text-slate-700 border border-transparent">Plan A · Research</button>
+                                <button type="button" role="tab" aria-selected="false" data-group="odyssey" data-target="plan-b" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-mono font-semibold text-slate-700 border border-transparent">Plan B · Finance</button>
+                                <button type="button" role="tab" aria-selected="false" data-group="odyssey" data-target="plan-c" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-mono font-semibold text-slate-700 border border-transparent">Plan C · ML/HPC</button>
+                            </div>
+                        </div>
+
+                        <!-- Plan A -->
+                        <div id="plan-a" data-panel-group="odyssey" class="space-y-4">
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 rounded-xl bg-tealbrand-50/70 border border-tealbrand-100">
+                                    <span class="font-mono text-xs font-bold text-tealbrand-800">2027 · S8 PROTOTYPE</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">Research Lab Internship</h4>
+                                    <p class="text-sm text-slate-600">8–12 wk internship at IRIT (APO/SC), ANITI, INRIA, or abroad in statistical ML, optimization, or inverse problems.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-tealbrand-50/70 border border-tealbrand-100">
+                                    <span class="font-mono text-xs font-bold text-tealbrand-800">2028 · 3A (M2)</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">HPC &amp; Big Data + Lab PFE</h4>
+                                    <p class="text-sm text-slate-600">ENSEEIHT 3A HPC &amp; Big Data (HPSC, Advanced Statistical ML, Stochastic Filtering) + 6-month research PFE or M2R.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-tealbrand-50/70 border border-tealbrand-100">
+                                    <span class="font-mono text-xs font-bold text-tealbrand-800">2029–2031 · HORIZON</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">PhD &amp; Research Scientist</h4>
+                                    <p class="text-sm text-slate-600">Academic or industrial CIFRE PhD in Applied Math / Scientific ML leading to R&amp;D Scientist roles.</p>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-3 gap-4 pt-2 text-xs font-mono text-slate-600">
+                                <div>Coherence: <strong class="text-tealbrand-800">90%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-tealbrand-600 rounded-full" style="width:90%"></div></div></div>
+                                <div>Readiness: <strong class="text-tealbrand-800">85%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-tealbrand-600 rounded-full" style="width:85%"></div></div></div>
+                                <div>Drive: <strong class="text-tealbrand-800">92%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-tealbrand-600 rounded-full" style="width:92%"></div></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Plan B -->
+                        <div id="plan-b" data-panel-group="odyssey" class="hidden space-y-4">
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                                    <span class="font-mono text-xs font-bold text-blue-800">2027 · S8 PROTOTYPE</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">Quant / Data Internship</h4>
+                                    <p class="text-sm text-slate-600">Technical internship + open-source parallel Monte Carlo SDE &amp; statistical time-series portfolio.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                                    <span class="font-mono text-xs font-bold text-blue-800">2028 · 3A &amp; BRIDGE</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">HPC &amp; Big Data → M2 Quant</h4>
+                                    <p class="text-sm text-slate-600">Leverage ENSEEIHT stochastic filtering &amp; C++/HPC base to enter a quantitative PFE or specialized M2 (El Karoui, M2MO, Imperial).</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                                    <span class="font-mono text-xs font-bold text-blue-800">2029–2031 · HORIZON</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">Quant Researcher / Quant Dev</h4>
+                                    <p class="text-sm text-slate-600">Systematic modeling, derivatives pricing, or quantitative strategy engineering in London, Zurich, or Paris.</p>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-3 gap-4 pt-2 text-xs font-mono text-slate-600">
+                                <div>Coherence: <strong class="text-blue-800">82%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-blue-600 rounded-full" style="width:82%"></div></div></div>
+                                <div>Readiness: <strong class="text-blue-800">72%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-blue-600 rounded-full" style="width:72%"></div></div></div>
+                                <div>Drive: <strong class="text-blue-800">86%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-blue-600 rounded-full" style="width:86%"></div></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Plan C -->
+                        <div id="plan-c" data-panel-group="odyssey" class="hidden space-y-4">
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                                    <span class="font-mono text-xs font-bold text-indigo-800">2027 · S8 PROTOTYPE</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">Data / ML Systems Intern</h4>
+                                    <p class="text-sm text-slate-600">Hands-on engineering internship building scalable ETL pipelines and production ML services.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                                    <span class="font-mono text-xs font-bold text-indigo-800">2028 · 3A (M2)</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">Distributed HPC &amp; ML PFE</h4>
+                                    <p class="text-sm text-slate-600">Specialize in distributed ML infrastructure, parallel computing, and cloud/GPU workloads during 3A &amp; PFE.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                                    <span class="font-mono text-xs font-bold text-indigo-800">2029–2031 · HORIZON</span>
+                                    <h4 class="font-bold text-ink mt-1 mb-1">Senior ML / HPC Engineer</h4>
+                                    <p class="text-sm text-slate-600">Lead high-performance AI infrastructure in European deep-tech or explore a venture via SNEE.</p>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-3 gap-4 pt-2 text-xs font-mono text-slate-600">
+                                <div>Coherence: <strong class="text-indigo-800">88%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-indigo-600 rounded-full" style="width:88%"></div></div></div>
+                                <div>Readiness: <strong class="text-indigo-800">84%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-indigo-600 rounded-full" style="width:84%"></div></div></div>
+                                <div>Drive: <strong class="text-indigo-800">78%</strong><div class="mt-1 h-1.5 bg-slate-100 rounded-full"><div class="h-full bg-indigo-600 rounded-full" style="width:78%"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Market Research Visual Card (WEF Future of Jobs 2025) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-6">
+                            <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">Market Research · WEF Future of Jobs 2025</span>
+                            <h3 class="text-xl font-bold text-ink mt-1 mb-4">Fastest-Growing Global Skills by 2030</h3>
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-medium mb-1"><span class="text-ink font-semibold">AI &amp; Big Data</span><span class="font-mono text-tealbrand-700 font-bold">+87%</span></div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-tealbrand-600 rounded-full" style="width: 87%;"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium mb-1"><span class="text-slate-600">Networks &amp; Cybersecurity</span><span class="font-mono text-slate-600">+70%</span></div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-400 rounded-full" style="width: 70%;"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium mb-1"><span class="text-ink font-semibold">Technological Literacy</span><span class="font-mono text-tealbrand-700 font-bold">+68%</span></div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-tealbrand-600 rounded-full" style="width: 68%;"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium mb-1"><span class="text-slate-600">Resilience, Flexibility &amp; Agility</span><span class="font-mono text-slate-600">+66%</span></div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-400 rounded-full" style="width: 66%;"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium mb-1"><span class="text-ink font-semibold">Analytical Thinking</span><span class="font-mono text-tealbrand-700 font-bold">+55%</span></div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-tealbrand-600 rounded-full" style="width: 55%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="p-4 rounded-xl bg-tealbrand-50/60 border border-tealbrand-100">
+                                <h4 class="font-bold text-ink text-sm">Applied Math &amp; AI Research Ecosystem</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Expanding demand across <strong>ANITI (Toulouse)</strong>, <strong>IRIT</strong>, <strong>INRIA</strong>, and industrial CIFRE labs for hybrid physics-informed ML, inverse problems, and energy-efficient HPC.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+                                <h4 class="font-bold text-ink text-sm">Quantitative Finance Convergence</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Quant desks in Paris, London, and Zurich increasingly recruit applied-math and HPC engineers (Python/C++, stochastic filtering, statistical ML) over pure corporate-finance profiles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== PPP TAB 2: JURY PRESENTATION DECK & PITCH VIDEO ===== -->
+                <div id="ppp-deck" data-panel-group="ppp" class="hidden space-y-8">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">January 2027 Jury Deliverable</span>
+                                <h3 class="text-xl font-bold text-ink mt-1">PPP Oral Presentation (8 Slides · English · 6 Min)</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <a href="ppp-presentation.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-ink text-white text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-tealbrand-700 transition-colors">
+                                    Open Fullscreen PDF ↗
+                                </a>
+                                <button id="toggle-pdf-preview" type="button" class="inline-flex items-center gap-2 bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-100 text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-tealbrand-100 transition-colors">
+                                    Preview Slides Inline
+                                </button>
+                                <a href="ppp-presentation.pdf" download class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-200 transition-colors">
+                                    Download
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 8-Slide Outline Grid -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">01</span><p class="font-semibold text-ink mt-1">High-Agency Vision &amp; Snapshot</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">02</span><p class="font-semibold text-ink mt-1">Profile Diagram &amp; IKIGAI</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">03</span><p class="font-semibold text-ink mt-1">3 Five-Year Odyssey Plans</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">04</span><p class="font-semibold text-ink mt-1">WEF 2025 Market Analysis</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">05</span><p class="font-semibold text-ink mt-1">3 Mentor Interviews</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">06</span><p class="font-semibold text-ink mt-1">3A HPC &amp; Big Data Hinge</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">07</span><p class="font-semibold text-ink mt-1">17-Wk Mobility Scenarios</p></div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-mono text-tealbrand-700 font-bold">08</span><p class="font-semibold text-ink mt-1">2027 Action Plan &amp; UVP</p></div>
+                        </div>
+
+                        <!-- On-Demand Inline PDF Preview Container -->
+                        <div id="pdf-preview-wrapper" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                            <iframe id="pdf-preview-frame" title="PPP Presentation PDF Preview" class="w-full h-[540px]" src="about:blank"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Elevator Pitch Video Embed -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5">
+                            <span class="font-mono text-xs font-semibold text-blue-700 uppercase">Digital Self-Marketing</span>
+                            <h3 class="text-xl font-bold text-ink mt-1 mb-3">Elevator Pitch Video (English)</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Concise career-story pitch presenting my academic background, engineering motivation, and Unique Value Proposition (UVP) in English.
+                            </p>
+                            <a href="https://youtu.be/CCc49DqcCtM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-700 text-white text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-blue-800 transition-colors">
+                                Open on YouTube ↗
+                            </a>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <div class="aspect-video rounded-xl overflow-hidden border border-slate-200 bg-ink">
+                                <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/CCc49DqcCtM" title="Mohamed Amine Sehail — Elevator Pitch Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== PPP TAB 3: INTERNSHIPS & S6 REPORT ===== -->
+                <div id="ppp-internships" data-panel-group="ppp" class="hidden space-y-8">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">Completed · S6 Engineering Discovery Internship</span>
+                                <h3 class="text-xl font-bold text-ink mt-1">BLM Promotions — Assistant Intern</h3>
+                                <p class="text-sm text-slate-500">Summer 2026 · 6 Weeks</p>
+                            </div>
+                            <div class="flex gap-2.5 self-start">
+                                <a href="s6-internship-report.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-ink text-white text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-tealbrand-700 transition-colors">
+                                    Read S6 Report (EN · PDF) ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-5 text-sm text-slate-600 mb-6">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-ink mb-1.5">Situation &amp; Task</h4>
+                                <p>Completed a 6-week corporate discovery placement supporting daily commercial and administrative workflows, dossier follow-ups, and team coordination.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-ink mb-1.5">Action</h4>
+                                <p>Structured, verified, and updated operational tracking spreadsheets and internal reporting records to improve clarity across active tasks.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-ink mb-1.5">Result &amp; PPP Insight</h4>
+                                <p>Strengthened workplace rigor and stakeholder communication, while confirming my drive toward mathematically intensive ML, HPC, and quantitative roles next.</p>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming S8 & S10 Internship Pipeline -->
+                        <div class="pt-6 border-t border-slate-200 grid md:grid-cols-2 gap-5">
+                            <div class="p-5 rounded-xl bg-tealbrand-50/60 border border-tealbrand-100">
+                                <span class="font-mono text-xs font-bold text-tealbrand-800">NEXT TARGET · SUMMER 2027 (S8 · 8–12 WEEKS)</span>
+                                <h4 class="font-bold text-ink mt-1">Applied Math / ML Research or Data Engineering Intern</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Targeting IRIT/ANITI/INRIA research teams or ML/Data engineering squads to prototype Plan A vs. Plan B/C in the field.</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-blue-50/60 border border-blue-100">
+                                <span class="font-mono text-xs font-bold text-blue-800">HORIZON · SPRING 2028 (S10 PFE · 6 MONTHS)</span>
+                                <h4 class="font-bold text-ink mt-1">Final-Year Engineering / Research Thesis (PFE)</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">6-month capstone in an AI Research Lab, Quantitative Research desk, or European HPC/ML team (optionally combined with international mobility).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== PPP TAB 4: MENTOR INTERVIEWS ===== -->
+                <div id="ppp-mentors" data-panel-group="ppp" class="hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+                        <div class="mb-6">
+                            <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">Field Prototyping · PhD Researcher Interviews (IRIT / ENSEEIHT)</span>
+                            <h3 class="text-xl font-bold text-ink mt-1">Three PhD Mentor Interviews</h3>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-5 mb-6">
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col">
+                                <span class="font-mono text-[11px] font-semibold text-tealbrand-700">INTERVIEW #1 · DEEP RL &amp; SYSTEMS</span>
+                                <h4 class="font-bold text-ink mt-1 mb-1">Ali Bouriga</h4>
+                                <p class="text-xs font-mono text-slate-500 mb-3">PhD Candidate · Toulouse INP-ENSEEIHT / IRIT</p>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Researching Deep Reinforcement Learning (DRL) and Multi-Agent RL (MAPPO) for dynamic resource management in vehicular edge networks. Exploring how ENSEEIHT prepares students for ML research and balancing theory with implementation.</p>
+                            </div>
+
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col">
+                                <span class="font-mono text-[11px] font-semibold text-blue-700">INTERVIEW #2 · ML, LLMs &amp; R&amp;D PATH</span>
+                                <h4 class="font-bold text-ink mt-1 mb-1">Ahmed-Rayane Kebir</h4>
+                                <p class="text-xs font-mono text-slate-500 mb-3">PhD Student · IRIT (IRIS) · ex-ISIR (Sorbonne)</p>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Specializing in Machine Learning, LLMs, RAG, and conversational search after working as a Research Engineer at ISIR. Discussing the transition between R&amp;D engineering and doctoral research, and how to use S8/S10 internships effectively.</p>
+                            </div>
+
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col">
+                                <span class="font-mono text-[11px] font-semibold text-indigo-700">INTERVIEW #3 · VISION &amp; MODEL EFFICIENCY</span>
+                                <h4 class="font-bold text-ink mt-1 mb-1">Clémentine Grethen</h4>
+                                <p class="text-xs font-mono text-slate-500 mb-3">PhD Student · IRIT · ESA OSIP Grant</p>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Working on computer vision, 3D lunar reconstruction, and geometric foundation model distillation for space navigation. Examining applied-math prerequisites, institutional PhD funding (ESA / academic / CIFRE), and frugal ML models.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-ink text-slate-200 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span><strong class="text-tealbrand-100">Soft-Skills Validation Lens (TodoSkills / WEF):</strong> Analytical Rigor · Autonomy · Resilience · Clear Scientific Communication</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== PPP TAB 5: APPLICATION KIT (CVs & COVER LETTERS) ===== -->
+                <div id="ppp-docs" data-panel-group="ppp" class="hidden space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs font-semibold text-tealbrand-700 uppercase">LaTeX · 1 Page · ATS-Friendly</span>
+                                <h3 class="text-lg font-bold text-ink mt-1 mb-2">Resumes (English &amp; French)</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                    Positioned for Applied Mathematics, Machine Learning, and Data Engineering (Summer 2027 internships), built with STAR-structured bullets and clean LaTeX typography.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="resume-eng.pdf" target="_blank" rel="noopener noreferrer" class="bg-ink text-white text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-tealbrand-700 transition-colors">Resume (EN · PDF) ↗</a>
+                                <a href="resume-fr.pdf" target="_blank" rel="noopener noreferrer" class="bg-slate-100 text-ink text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-200 transition-colors">CV (FR · PDF) ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs font-semibold text-blue-700 uppercase">AFNOR NF Z11-001 · VOUS – JE – NOUS</span>
+                                <h3 class="text-lg font-bold text-ink mt-1 mb-2">Sample Cover Letters (EN &amp; FR)</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                    Tailored sample cover letters for Summer 2027 Applied Math / ML Research &amp; Data Engineering internships, following French AFNOR standards and structured evidence-based storytelling.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="cover-letter-fr.pdf" target="_blank" rel="noopener noreferrer" class="bg-blue-700 text-white text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-blue-800 transition-colors">Lettre de Motivation (FR) ↗</a>
+                                <a href="cover-letter-eng.pdf" target="_blank" rel="noopener noreferrer" class="bg-slate-100 text-ink text-xs font-mono font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-200 transition-colors">Cover Letter (EN) ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Always-Visible Direct Contact & Download Banner -->
+                <div class="mt-10 bg-ink text-white rounded-2xl p-7 md:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs text-tealbrand-100 uppercase tracking-wider">Direct Contact &amp; Summer 2027 Availability</span>
+                        <h3 class="text-2xl font-bold mt-1 mb-2">Let’s Connect for Research, ML, or Data Internships</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Available for an <strong>8–12 week Engineering or Research Internship (June – August 2027)</strong>, followed by a 6-month PFE in 2028.
+                        </p>
+                        <p class="mt-3 font-mono text-xs sm:text-sm text-tealbrand-100">
+                            Toulouse, France · +33 6 14 06 64 17 · <a href="mailto:mohamedamine.sehail@etup.inp-n7.fr" class="underline hover:text-white">mohamedamine.sehail@etup.inp-n7.fr</a>
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                        <a href="resume-eng.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-tealbrand-600 text-white text-sm font-semibold px-5 py-3 rounded-lg hover:bg-tealbrand-700 transition-colors">
+                            Resume (EN)
                         </a>
-                        <a href="resume-eng.pdf" class="inline-block text-center bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-300 transition duration-300">
-                            Download Resume (EN)
+                        <a href="resume-fr.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-white text-ink text-sm font-semibold px-5 py-3 rounded-lg hover:bg-slate-100 transition-colors">
+                            CV (FR)
                         </a>
                     </div>
                 </div>
+
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-            <p>&copy; 2025 Mohamed Amine Sehail. All rights reserved.</p>
-            <p class="mt-2">Built with GitHub Pages and Tailwind CSS.</p>
-            <!-- Add links to your LinkedIn, GitHub, etc. here -->
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <p>&copy; 2026–2027 Mohamed Amine Sehail · Toulouse INP-ENSEEIHT (M1 SN — HPC &amp; Big Data)</p>
+            <div class="flex items-center gap-5 font-mono text-xs">
+                <a href="https://www.linkedin.com/in/mohamed-amine-sehail-365581308/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="https://github.com/Med-sehail" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+                <a href="mailto:mohamedamine.sehail@etup.inp-n7.fr" class="hover:text-ink transition-colors">Email</a>
+            </div>
         </div>
     </footer>
 
+    <!-- Minimal Vanilla JS: Scroll Progress, Mobile Drawer, Tab Groups, On-Demand PDF Preview, Calm Reveals -->
+    <script>
+        (function () {
+            // 1. Hairline scroll progress bar
+            const progressBar = document.getElementById('scroll-progress');
+            if (progressBar) {
+                window.addEventListener('scroll', () => {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+                    progressBar.style.width = pct + '%';
+                }, { passive: true });
+            }
+
+            // 2. Mobile navigation drawer
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+                    iconOpen.classList.toggle('hidden', !isHidden);
+                    iconClose.classList.toggle('hidden', isHidden);
+                });
+                mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 3. Reusable interactive tab groups (Engineering, PPP, Odyssey Plans)
+            document.querySelectorAll('.tab-btn[data-group]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const group = btn.dataset.group;
+                    const targetId = btn.dataset.target;
+                    document.querySelectorAll(`.tab-btn[data-group="${group}"]`).forEach(b => {
+                        b.setAttribute('aria-selected', String(b === btn));
+                    });
+                    document.querySelectorAll(`[data-panel-group="${group}"]`).forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== targetId);
+                    });
+                });
+            });
+
+            // 4. On-demand inline PDF preview for PPP slides
+            const pdfToggle = document.getElementById('toggle-pdf-preview');
+            const pdfWrap = document.getElementById('pdf-preview-wrapper');
+            const pdfFrame = document.getElementById('pdf-preview-frame');
+            if (pdfToggle && pdfWrap && pdfFrame) {
+                pdfToggle.addEventListener('click', () => {
+                    const nowHidden = pdfWrap.classList.toggle('hidden');
+                    if (!nowHidden && pdfFrame.getAttribute('src') === 'about:blank') {
+                        pdfFrame.setAttribute('src', 'ppp-presentation.pdf');
+                    }
+                    pdfToggle.textContent = nowHidden ? 'Preview Slides Inline' : 'Hide Inline Preview';
+                });
+            }
+
+            // 5. Active section scroll spy
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            if ('IntersectionObserver' in window) {
+                const navObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-30% 0px -60% 0px' });
+                sections.forEach(sec => navObserver.observe(sec));
+
+                // 6. Subtle calm scroll reveal (never leaves sections hidden above/near viewport)
+                const revealObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px 120px 0px', threshold: 0.01 });
+                document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+            } else {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+            }
+        })();
+    </script>
 </body>
 </html>
-
